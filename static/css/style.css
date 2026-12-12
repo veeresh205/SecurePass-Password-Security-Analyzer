@@ -1,0 +1,427 @@
+
+/* ==========================================
+   SECUREPASS - PASSWORD SECURITY ANALYZER
+   Professional Cybersecurity Dashboard
+========================================== */
+
+/* GLOBAL RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* BODY */
+body {
+    font-family: Arial, sans-serif;
+    background: #0b1120;
+    color: #ffffff;
+    min-height: 100vh;
+}
+
+/* HEADER */
+header {
+    text-align: center;
+    padding: 35px 20px;
+    background: #111c30;
+    border-bottom: 1px solid #263650;
+}
+
+header h1 {
+    color: #38bdf8;
+    font-size: 32px;
+    letter-spacing: 3px;
+}
+
+header p {
+    color: #94a3b8;
+    margin-top: 10px;
+}
+
+/* MAIN */
+main {
+    display: flex;
+    justify-content: center;
+    padding: 60px 20px;
+}
+
+/* ANALYZER CARD */
+.analyzer-card {
+    width: 100%;
+    max-width: 550px;
+    background: #142137;
+    padding: 35px;
+    border-radius: 16px;
+    border: 1px solid #2c405e;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+.analyzer-card h2 {
+    color: #38bdf8;
+    margin-bottom: 15px;
+}
+
+.analyzer-card > p {
+    color: #a8b6ca;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+/* FORM LABEL */
+label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+/* PASSWORD INPUT */
+input {
+    width: 100%;
+    padding: 14px;
+    border-radius: 8px;
+    border: 1px solid #405675;
+    background: #0b1120;
+    color: white;
+    font-size: 16px;
+}
+
+input:focus {
+    outline: 2px solid #38bdf8;
+    border-color: transparent;
+}
+
+/* PASSWORD WRAPPER */
+.password-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.password-wrapper input {
+    flex: 1;
+    min-width: 0;
+}
+
+/* SHOW / HIDE BUTTON */
+#togglePassword {
+    width: auto;
+    min-width: 75px;
+    padding: 14px 16px;
+    background: #1e293b;
+    border: 1px solid #405675;
+    color: #38bdf8;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+#togglePassword:hover {
+    background: #334155;
+}
+
+/* ANALYZE BUTTON */
+button[type="submit"] {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: #0284c7;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+button[type="submit"]:hover {
+    background: #0369a1;
+}
+
+/* ==========================================
+   PASSWORD STRENGTH METER
+========================================== */
+
+#strengthMeter {
+    margin: 20px 0 25px;
+}
+
+.strength-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: #cbd5e1;
+    font-weight: bold;
+}
+
+#strengthText {
+    color: #94a3b8;
+    transition: color 0.3s ease;
+}
+
+/* STRENGTH BAR BACKGROUND */
+.strength-bar {
+    width: 100%;
+    height: 10px;
+    background: #263650;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+/* STRENGTH BAR PROGRESS */
+#strengthProgress {
+    width: 0%;
+    height: 100%;
+    border-radius: 20px;
+    transition: width 0.5s ease, background 0.3s ease;
+}
+
+/* WEAK */
+#strengthProgress.weak {
+    background: #ef4444;
+}
+
+#strengthText.weak {
+    color: #ef4444;
+}
+
+/* MEDIUM */
+#strengthProgress.medium {
+    background: #f59e0b;
+}
+
+#strengthText.medium {
+    color: #f59e0b;
+}
+
+/* STRONG */
+#strengthProgress.strong {
+    background: #22c55e;
+}
+
+#strengthText.strong {
+    color: #22c55e;
+}
+
+/* ==========================================
+   LIVE PASSWORD SECURITY CHECKLIST
+========================================== */
+
+#passwordChecklist {
+    background: #0b1120;
+    border: 1px solid #263650;
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 22px;
+}
+
+#passwordChecklist h3 {
+    color: #38bdf8;
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+#passwordChecklist ul {
+    list-style: none;
+    padding: 0;
+}
+
+#passwordChecklist li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #94a3b8;
+    font-size: 14px;
+    margin-bottom: 12px;
+    line-height: 1.5;
+    transition: color 0.2s ease;
+}
+
+#passwordChecklist li:last-child {
+    margin-bottom: 0;
+}
+
+/* CHECK ICON */
+.check-icon {
+    font-size: 17px;
+    font-weight: bold;
+    color: #64748b;
+    min-width: 18px;
+}
+
+/* VALID REQUIREMENT */
+#passwordChecklist li.valid {
+    color: #22c55e;
+}
+
+#passwordChecklist li.valid .check-icon {
+    color: #22c55e;
+}
+
+/* INVALID REQUIREMENT */
+#passwordChecklist li.invalid {
+    color: #94a3b8;
+}
+
+#passwordChecklist li.invalid .check-icon {
+    color: #64748b;
+}
+
+/* ==========================================
+   RESULTS SECTION
+========================================== */
+
+#result {
+    margin-top: 30px;
+}
+
+#result h3 {
+    color: #38bdf8;
+    margin-bottom: 15px;
+}
+
+#result p {
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+/* ==========================================
+   CIRCULAR SECURITY SCORE METER
+========================================== */
+
+.score-container {
+    display: flex;
+    justify-content: center;
+    margin: 25px 0 30px;
+}
+
+.score-circle {
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+
+    background: conic-gradient(
+        #38bdf8 calc(var(--score) * 1%),
+        #263650 0
+    );
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+/* INNER CIRCLE */
+.score-circle::before {
+    content: "";
+    position: absolute;
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: #142137;
+}
+
+/* SCORE NUMBER */
+.score-value {
+    position: relative;
+    z-index: 1;
+    font-size: 42px;
+    font-weight: bold;
+    color: #38bdf8;
+}
+
+/* SCORE LABEL */
+.score-label {
+    position: relative;
+    z-index: 1;
+    font-size: 11px;
+    color: #94a3b8;
+    letter-spacing: 2px;
+    margin-top: 5px;
+}
+
+/* ==========================================
+   PASSWORD STRENGTH INDICATORS
+========================================== */
+
+.strength-heading {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 20px;
+}
+
+.strength-heading.strong {
+    color: #22c55e;
+}
+
+.strength-heading.medium {
+    color: #f59e0b;
+}
+
+.strength-heading.weak {
+    color: #ef4444;
+}
+
+/* SECURITY RECOMMENDATIONS */
+#result ul {
+    padding-left: 22px;
+    color: #a8b6ca;
+}
+
+#result li {
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #64748b;
+    border-top: 1px solid #263650;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 600px) {
+
+    main {
+        padding: 30px 15px;
+    }
+
+    .analyzer-card {
+        padding: 22px;
+    }
+
+    header h1 {
+        font-size: 26px;
+    }
+
+    .password-wrapper {
+        gap: 8px;
+    }
+
+    #togglePassword {
+        min-width: 65px;
+        padding: 14px 10px;
+    }
+
+    .score-circle {
+        width: 150px;
+        height: 150px;
+    }
+
+    .score-circle::before {
+        width: 122px;
+        height: 122px;
+    }
+
+    .score-value {
+        font-size: 36px;
+    }
+
+}
